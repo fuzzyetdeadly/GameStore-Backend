@@ -1,1 +1,29 @@
-GET http://localhost:5100
+GET http://localhost:5100/games
+
+###
+GET http://localhost:5100/games/1dd62509-39ed-4112-812e-1792a228a996
+
+###
+POST http://localhost:5100/games
+Content-Type: application/json
+
+{
+    "name": "Sid Meier's Civilization VII",
+    "genre": "Turn-based strategy",
+    "price": 69.99,
+    "releaseDate": "2025-02-11"
+}
+
+###
+PUT http://localhost:5100/games/cff2d0f8-d7ac-41c1-b283-36284c988bb5
+Content-Type: application/json
+
+{
+    "name": "Sid Meier's Civilization 7",
+    "genre": "Grand strategy",
+    "price": 39.99,
+    "releaseDate": "2025-07-11"
+}
+
+###
+DELETE http://localhost:5100/games/cff2d0f8-d7ac-41c1-b283-36284c988bb5
