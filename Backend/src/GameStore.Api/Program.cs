@@ -10,7 +10,61 @@ var app = builder.Build();
 const string GetGameEndpointName = "GetGame";
 
 // Seeded data in memory
-List<Game> games = SeedGames();
+// Use hard-coded GUIDs to stabilize *.http tests
+List<Genre> genres =
+[
+    new Genre
+    {
+        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000001"),
+        Name = "Action-adventure"
+    },
+    new Genre
+    {
+        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000002"),
+        Name = "Beat 'em up"
+    },
+    new Genre
+    {
+        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000003"),
+        Name = "Action role-playing"
+    },
+    new Genre
+    {
+        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000004"),
+        Name = "Turn-based strategy"
+    }
+];
+
+List<Game> games =
+[
+    new Game
+    {
+        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000001"),
+        Name = "God of War",
+        Genre = genres[0],
+        Price = 59.99m,
+        ReleaseDate = new DateOnly(2018, 4, 20),
+        Description = "Kratos and his son travel the Norse realms."
+    },
+    new Game
+    {
+        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000002"),
+        Name = "Streets of Rage 4",
+        Genre = genres[1],
+        Price = 19.99m,
+        ReleaseDate = new DateOnly(2020, 4, 30),
+        Description = "A classic side-scrolling brawler returns."
+    },
+    new Game
+    {
+        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000003"),
+        Name = "Final Fantasy VII Rebirth",
+        Genre = genres[2],
+        Price = 59.99m,
+        ReleaseDate = new DateOnly(2024, 2, 29),
+        Description = "Cloud and his allies explore the wider world."
+    }
+];
 
 // GET /games
 app.MapGet("/games", () => games);
@@ -64,32 +118,3 @@ app.MapDelete("/games/{id}", (Guid id) =>
 });
 
 app.Run();
-
-// Helper method to seed games
-static List<Game> SeedGames() =>
-[
-    new Game
-    {
-        Id = Guid.NewGuid(),
-        Name = "God of War",
-        Genre = "Action-adventure",
-        Price = 59.99m,
-        ReleaseDate = new DateOnly(2018, 4, 20)
-    },
-    new Game
-    {
-        Id = Guid.NewGuid(),
-        Name = "Streets of Rage 4",
-        Genre = "Beat 'em up",
-        Price = 19.99m,
-        ReleaseDate = new DateOnly(2020, 4, 30)
-    },
-    new Game
-    {
-        Id = Guid.NewGuid(),
-        Name = "Final Fantasy VII Rebirth",
-        Genre = "Action role-playing",
-        Price = 59.99m,
-        ReleaseDate = new DateOnly(2024, 2, 29)
-    }
-];

@@ -1,7 +1,7 @@
 GET http://localhost:5100/games
 
 ###
-GET http://localhost:5100/games/1dd62509-39ed-4112-812e-1792a228a996
+GET http://localhost:5100/games/a1b2c3d4-0002-4000-8000-000000000001
 
 ###
 POST http://localhost:5100/games
@@ -26,4 +26,4 @@ Content-Type: application/json
 }
 
 ###
-DELETE http://localhost:5100/games/cff2d0f8-d7ac-41c1-b283-36284c988bb5
+DELETE http://localhost:5100/games/340b5d4c-f878-42b1-bb84-1c0a4b955f87
