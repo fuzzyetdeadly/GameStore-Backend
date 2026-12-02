@@ -21,9 +21,10 @@ Content-Type: application/json
 
 {
     "name": "Sid Meier's Civilization 7",
-    "genre": "Grand strategy",
+    "genreId": "a1b2c3d4-0001-4000-8000-000000000001",
     "price": 39.99,
-    "releaseDate": "2025-07-11"
+    "releaseDate": "2025-07-11",
+    "description": "Will you stand the test of time?"
 }
 
 ###

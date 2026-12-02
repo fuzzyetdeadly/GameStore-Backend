@@ -79,7 +79,7 @@ app.MapGet("/games", () => games.Select(game => new GameSummaryDto(
 // GET /games/{id}
 app.MapGet("/games/{id}", (Guid id) =>
 {
-  Game? game = games.Find(game => game.Id == id);
+  var game = games.Find(game => game.Id == id);
   
   return game is null ? Results.NotFound() : Results.Ok(
     new GameDetailsDto(
@@ -116,32 +116,40 @@ app.MapPost("/games", (CreateGameDto gameDto) =>
     games.Add(game);
 
     return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, 
-    new GameDetailsDto(
-        game.Id, 
-        game.Name, 
-        game.Genre.Id, 
-        game.Price, 
-        game.ReleaseDate, 
-        game.Description)
-    );
+        new GameDetailsDto(
+            game.Id, 
+            game.Name, 
+            game.Genre.Id, 
+            game.Price, 
+            game.ReleaseDate, 
+            game.Description)
+        );
 });
 
 // PUT /games/{id}
-app.MapPut("/games/{id}", (Guid id, Game updatedGame) =>
+app.MapPut("/games/{id}", (Guid id, UpdateGameDto gameDto) =>
 {
-    Game? existingGame = games.Find(game => game.Id == id);
+    var existingGame = games.Find(game => game.Id == id);
 
     if (existingGame is null)
     {
         return Results.NotFound();
     }
 
+    var genre = genres.Find(genre => genre.Id == gameDto.GenreId);
+
+    if(genre is null)
+    {
+        return Results.BadRequest($"Genre with id {gameDto.GenreId} does not exist.");
+    }
+
     // Note: this isn't concurrency safe.
-    // For production ready code, should use a db with concurrency control (for later)
-    existingGame.Name = updatedGame.Name;
-    existingGame.Genre = updatedGame.Genre;
-    existingGame.Price = updatedGame.Price;
-    existingGame.ReleaseDate = updatedGame.ReleaseDate;
+    // For production ready code, should use a DB with concurrency control (for later)
+    existingGame.Name = gameDto.Name;
+    existingGame.Genre = genre;
+    existingGame.Price = gameDto.Price;
+    existingGame.ReleaseDate = gameDto.ReleaseDate;
+    existingGame.Description = gameDto.Description;
 
     return Results.NoContent();
 });
@@ -170,4 +178,10 @@ public record CreateGameDto(
     [Range(1, 100)]decimal Price, 
     DateOnly ReleaseDate, 
     [Required][StringLength(500)]string Description);
+public record UpdateGameDto(
+    [Required][StringLength(50)]string Name, 
+    Guid GenreId, 
+    [Range(1, 100)]decimal Price, 
+    DateOnly ReleaseDate, 
+    [Required][StringLength(500)]string Description);    
 public record GenreDto(Guid Id, string Name);
