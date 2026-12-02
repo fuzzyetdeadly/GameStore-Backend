@@ -9,9 +9,10 @@ Content-Type: application/json
 
 {
     "name": "Sid Meier's Civilization VII",
-    "genre": "Turn-based strategy",
+    "genreId": "a1b2c3d4-0001-4000-8000-000000000004",
     "price": 69.99,
-    "releaseDate": "2025-02-11"
+    "releaseDate": "2025-02-11",
+    "description": "A perfectly balanced game with no exploits"
 }
 
 ###

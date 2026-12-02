@@ -92,13 +92,37 @@ app.MapGet("/games/{id}", (Guid id) =>
 }).WithName(GetGameEndpointName);
 
 // POST /games
-app.MapPost("/games", (Game game) =>
+app.MapPost("/games", (CreateGameDto gameDto) =>
 {
-    game.Id = Guid.NewGuid();
+    // Check for existing genre
+    var genre = genres.Find(genre => genre.Id == gameDto.GenreId);
+
+    if(genre is null)
+    {
+        return Results.BadRequest($"Genre with id {gameDto.GenreId} does not exist.");
+    }
+
+    var game = new Game
+    {
+        Id = Guid.NewGuid(),
+        Name = gameDto.Name,
+        Genre = genre,
+        Price = gameDto.Price,
+        ReleaseDate = gameDto.ReleaseDate,
+        Description = gameDto.Description
+    };
 
     games.Add(game);
 
-    return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, game);
+    return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, 
+    new GameDetailsDto(
+        game.Id, 
+        game.Name, 
+        game.Genre.Id, 
+        game.Price, 
+        game.ReleaseDate, 
+        game.Description)
+    );
 });
 
 // PUT /games/{id}
@@ -139,4 +163,5 @@ app.Run();
 // Records (temp)
 public record GameDetailsDto(Guid Id, string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
 public record GameSummaryDto(Guid Id, string Name, string Genre, decimal Price, DateOnly ReleaseDate);
+public record CreateGameDto(string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
 public record GenreDto(Guid Id, string Name);
