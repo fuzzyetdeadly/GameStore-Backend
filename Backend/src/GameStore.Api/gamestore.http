@@ -1,7 +1,7 @@
 GET http://localhost:5100/games
 
 ###
-GET http://localhost:5100/games/a1b2c3d4-0002-4000-8000-000000000001
+GET http://localhost:5100/games/d7bc144f-e44a-463b-b8b4-c1f544236598
 
 ###
 POST http://localhost:5100/games

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using GameStore.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -163,5 +164,10 @@ app.Run();
 // Records (temp)
 public record GameDetailsDto(Guid Id, string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
 public record GameSummaryDto(Guid Id, string Name, string Genre, decimal Price, DateOnly ReleaseDate);
-public record CreateGameDto(string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
+public record CreateGameDto(
+    [Required][StringLength(50)]string Name, 
+    Guid GenreId, 
+    [Range(1, 100)]decimal Price, 
+    DateOnly ReleaseDate, 
+    [Required][StringLength(500)]string Description);
 public record GenreDto(Guid Id, string Name);
