@@ -27,3 +27,6 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:5100/games/340b5d4c-f878-42b1-bb84-1c0a4b955f87
+
+###
+GET http://localhost:5100/genres

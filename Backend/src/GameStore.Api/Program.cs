@@ -67,14 +67,28 @@ List<Game> games =
 ];
 
 // GET /games
-app.MapGet("/games", () => games);
+app.MapGet("/games", () => games.Select(game => new GameSummaryDto(
+    game.Id, 
+    game.Name, 
+    game.Genre.Name, 
+    game.Price, 
+    game.ReleaseDate))
+).WithName("GetGames");
 
 // GET /games/{id}
 app.MapGet("/games/{id}", (Guid id) =>
 {
   Game? game = games.Find(game => game.Id == id);
   
-  return game is not null ? Results.Ok(game) : Results.NotFound();
+  return game is null ? Results.NotFound() : Results.Ok(
+    new GameDetailsDto(
+        game.Id, 
+        game.Name, 
+        game.Genre.Id, 
+        game.Price, 
+        game.ReleaseDate, 
+        game.Description)
+    );
 }).WithName(GetGameEndpointName);
 
 // POST /games
@@ -117,4 +131,12 @@ app.MapDelete("/games/{id}", (Guid id) =>
     return Results.NoContent();
 });
 
+// GET /genres
+app.MapGet("/genres", () => genres.Select(genre => new GenreDto(genre.Id, genre.Name)));
+
 app.Run();
+
+// Records (temp)
+public record GameDetailsDto(Guid Id, string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
+public record GameSummaryDto(Guid Id, string Name, string Genre, decimal Price, DateOnly ReleaseDate);
+public record GenreDto(Guid Id, string Name);
