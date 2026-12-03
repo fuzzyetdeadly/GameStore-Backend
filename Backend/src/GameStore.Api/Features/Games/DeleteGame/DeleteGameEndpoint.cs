@@ -4,10 +4,10 @@ namespace GameStore.Api.Features.Games.DeleteGame;
 
 public static class DeleteGameEndpoint
 {
-    public static void MapDeleteGame(this IEndpointRouteBuilder app, GameStoreData data)
+    public static void MapDeleteGame(this IEndpointRouteBuilder app)
     {
         // DELETE /games/{id}
-        app.MapDelete("/{id}", (Guid id) =>
+        app.MapDelete("/{id}", (Guid id, GameStoreData data) =>
         {
             // Expectation of delete endpoint is that it shouldn't exist after deletion
             // Therefore, an exists check isn't necessary

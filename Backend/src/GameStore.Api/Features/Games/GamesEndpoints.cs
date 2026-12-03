@@ -9,15 +9,15 @@ namespace GameStore.Api.Features.Games;
 
 public static class GamesEndpoints
 {
-    public static void MapGames(this IEndpointRouteBuilder app, GameStoreData data)
+    public static void MapGames(this IEndpointRouteBuilder app)
     {
         // Route group
         var group = app.MapGroup("/games");
 
-        group.MapGetGames(data);
-        group.MapGetGame(data);
-        group.MapCreateGame(data);
-        group.MapUpdateGame(data);
-        group.MapDeleteGame(data);
+        group.MapGetGames();
+        group.MapGetGame();
+        group.MapCreateGame();
+        group.MapUpdateGame();
+        group.MapDeleteGame();
     }
 }
