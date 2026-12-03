@@ -1,5 +1,3 @@
-using System;
-
 namespace GameStore.Api.Features.Games.GetGames;
 
 public record GameSummaryDto(

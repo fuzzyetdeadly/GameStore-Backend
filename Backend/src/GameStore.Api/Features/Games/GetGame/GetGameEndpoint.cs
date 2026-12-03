@@ -10,17 +10,17 @@ public static class GetGameEndpoint
         // GET /games/{id}
         app.MapGet("/games/{id}", (Guid id) =>
         {
-        var game = data.GetGame(id);
-        
-        return game is null ? Results.NotFound() : Results.Ok(
-                new GameDetailsDto(
-                    game.Id, 
-                    game.Name, 
-                    game.Genre.Id, 
-                    game.Price, 
-                    game.ReleaseDate, 
-                    game.Description)
-            );
+            var game = data.GetGame(id);
+            
+            return game is null ? Results.NotFound() : Results.Ok(
+                    new GameDetailsDto(
+                        game.Id, 
+                        game.Name, 
+                        game.Genre.Id, 
+                        game.Price, 
+                        game.ReleaseDate, 
+                        game.Description)
+                );
         }).WithName(EndpointNames.GetGame);
     }
 }
