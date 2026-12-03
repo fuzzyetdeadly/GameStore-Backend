@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using GameStore.Api.Data;
 using GameStore.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,85 +11,32 @@ var app = builder.Build();
 // Constants
 const string GetGameEndpointName = "GetGame";
 
-// Seeded data in memory
-// Use hard-coded GUIDs to stabilize *.http tests
-List<Genre> genres =
-[
-    new Genre
-    {
-        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000001"),
-        Name = "Action-adventure"
-    },
-    new Genre
-    {
-        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000002"),
-        Name = "Beat 'em up"
-    },
-    new Genre
-    {
-        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000003"),
-        Name = "Action role-playing"
-    },
-    new Genre
-    {
-        Id = new Guid("a1b2c3d4-0001-4000-8000-000000000004"),
-        Name = "Turn-based strategy"
-    }
-];
-
-List<Game> games =
-[
-    new Game
-    {
-        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000001"),
-        Name = "God of War",
-        Genre = genres[0],
-        Price = 59.99m,
-        ReleaseDate = new DateOnly(2018, 4, 20),
-        Description = "Kratos and his son travel the Norse realms."
-    },
-    new Game
-    {
-        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000002"),
-        Name = "Streets of Rage 4",
-        Genre = genres[1],
-        Price = 19.99m,
-        ReleaseDate = new DateOnly(2020, 4, 30),
-        Description = "A classic side-scrolling brawler returns."
-    },
-    new Game
-    {
-        Id = new Guid("a1b2c3d4-0002-4000-8000-000000000003"),
-        Name = "Final Fantasy VII Rebirth",
-        Genre = genres[2],
-        Price = 59.99m,
-        ReleaseDate = new DateOnly(2024, 2, 29),
-        Description = "Cloud and his allies explore the wider world."
-    }
-];
+// Initialize data
+GameStoreData data = new();
 
 // GET /games
-app.MapGet("/games", () => games.Select(game => new GameSummaryDto(
-    game.Id, 
-    game.Name, 
-    game.Genre.Name, 
-    game.Price, 
-    game.ReleaseDate))
-).WithName("GetGames");
+app.MapGet("/games", () => data.GetGames()
+    .Select(game => new GameSummaryDto(
+        game.Id, 
+        game.Name, 
+        game.Genre.Name, 
+        game.Price, 
+        game.ReleaseDate))
+    ).WithName("GetGames");
 
 // GET /games/{id}
 app.MapGet("/games/{id}", (Guid id) =>
 {
-  var game = games.Find(game => game.Id == id);
+  var game = data.GetGame(id);
   
   return game is null ? Results.NotFound() : Results.Ok(
-    new GameDetailsDto(
-        game.Id, 
-        game.Name, 
-        game.Genre.Id, 
-        game.Price, 
-        game.ReleaseDate, 
-        game.Description)
+        new GameDetailsDto(
+            game.Id, 
+            game.Name, 
+            game.Genre.Id, 
+            game.Price, 
+            game.ReleaseDate, 
+            game.Description)
     );
 }).WithName(GetGameEndpointName);
 
@@ -96,7 +44,7 @@ app.MapGet("/games/{id}", (Guid id) =>
 app.MapPost("/games", (CreateGameDto gameDto) =>
 {
     // Check for existing genre
-    var genre = genres.Find(genre => genre.Id == gameDto.GenreId);
+    var genre = data.GetGenre(gameDto.GenreId);
 
     if(genre is null)
     {
@@ -105,7 +53,6 @@ app.MapPost("/games", (CreateGameDto gameDto) =>
 
     var game = new Game
     {
-        Id = Guid.NewGuid(),
         Name = gameDto.Name,
         Genre = genre,
         Price = gameDto.Price,
@@ -113,7 +60,7 @@ app.MapPost("/games", (CreateGameDto gameDto) =>
         Description = gameDto.Description
     };
 
-    games.Add(game);
+    data.AddGame(game);
 
     return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, 
         new GameDetailsDto(
@@ -129,14 +76,14 @@ app.MapPost("/games", (CreateGameDto gameDto) =>
 // PUT /games/{id}
 app.MapPut("/games/{id}", (Guid id, UpdateGameDto gameDto) =>
 {
-    var existingGame = games.Find(game => game.Id == id);
+    var existingGame = data.GetGame(id);
 
     if (existingGame is null)
     {
         return Results.NotFound();
     }
 
-    var genre = genres.Find(genre => genre.Id == gameDto.GenreId);
+    var genre = data.GetGenre(gameDto.GenreId);
 
     if(genre is null)
     {
@@ -159,13 +106,13 @@ app.MapDelete("/games/{id}", (Guid id) =>
 {
     // Expectation of delete endpoint is that it shouldn't exist after deletion
     // Therefore, an exists check isn't necessary
-    games.RemoveAll(game => game.Id == id);
+    data.RemoveGame(id);
 
     return Results.NoContent();
 });
 
 // GET /genres
-app.MapGet("/genres", () => genres.Select(genre => new GenreDto(genre.Id, genre.Name)));
+app.MapGet("/genres", () => data.GetGenres().Select(genre => new GenreDto(genre.Id, genre.Name)));
 
 app.Run();
 
