@@ -9,7 +9,7 @@ public static class CreateGameEndpoint
     public static void MapCreateGame(this IEndpointRouteBuilder app, GameStoreData data)
     {
         // POST /games
-        app.MapPost("/games", (CreateGameDto gameDto) =>
+        app.MapPost("/", (CreateGameDto gameDto) =>
         {
             // Check for existing genre
             var genre = data.GetGenre(gameDto.GenreId);
