@@ -1,7 +1,7 @@
 GET http://localhost:5100/games
 
 ###
-GET http://localhost:5100/games/d7bc144f-e44a-463b-b8b4-c1f544236598
+GET http://localhost:5100/games/07090cc3-837b-4d0b-b1a2-cf9bb2ad4a6d
 
 ###
 POST http://localhost:5100/games
@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ###
-PUT http://localhost:5100/games/cff2d0f8-d7ac-41c1-b283-36284c988bb5
+PUT http://localhost:5100/games/07090cc3-837b-4d0b-b1a2-cf9bb2ad4a6d
 Content-Type: application/json
 
 {

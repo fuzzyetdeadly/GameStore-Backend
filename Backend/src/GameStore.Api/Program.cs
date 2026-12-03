@@ -1,5 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using GameStore.Api.Data;
+using GameStore.Api.Features.Games.Constants;
+using GameStore.Api.Features.Games.GetGame;
+using GameStore.Api.Features.Games.GetGames;
 using GameStore.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,37 +11,12 @@ builder.Services.AddValidation();
 
 var app = builder.Build();
 
-// Constants
-const string GetGameEndpointName = "GetGame";
-
 // Initialize data
 GameStoreData data = new();
 
-// GET /games
-app.MapGet("/games", () => data.GetGames()
-    .Select(game => new GameSummaryDto(
-        game.Id, 
-        game.Name, 
-        game.Genre.Name, 
-        game.Price, 
-        game.ReleaseDate))
-    ).WithName("GetGames");
-
-// GET /games/{id}
-app.MapGet("/games/{id}", (Guid id) =>
-{
-  var game = data.GetGame(id);
-  
-  return game is null ? Results.NotFound() : Results.Ok(
-        new GameDetailsDto(
-            game.Id, 
-            game.Name, 
-            game.Genre.Id, 
-            game.Price, 
-            game.ReleaseDate, 
-            game.Description)
-    );
-}).WithName(GetGameEndpointName);
+// Endpoints
+app.MapGetGames(data);
+app.MapGetGame(data);
 
 // POST /games
 app.MapPost("/games", (CreateGameDto gameDto) =>
@@ -62,7 +40,7 @@ app.MapPost("/games", (CreateGameDto gameDto) =>
 
     data.AddGame(game);
 
-    return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, 
+    return Results.CreatedAtRoute(EndpointNames.GetGame, new { id = game.Id }, 
         new GameDetailsDto(
             game.Id, 
             game.Name, 
@@ -117,8 +95,6 @@ app.MapGet("/genres", () => data.GetGenres().Select(genre => new GenreDto(genre.
 app.Run();
 
 // Records (temp)
-public record GameDetailsDto(Guid Id, string Name, Guid GenreId, decimal Price, DateOnly ReleaseDate, string Description);
-public record GameSummaryDto(Guid Id, string Name, string Genre, decimal Price, DateOnly ReleaseDate);
 public record CreateGameDto(
     [Required][StringLength(50)]string Name, 
     Guid GenreId, 
