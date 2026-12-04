@@ -1,1 +1,34 @@
-GET http://localhost:5100
+GET http://localhost:5100/games
+
+###
+GET http://localhost:5100/games/a1b2c3d4-0002-4000-8000-000000000002
+
+###
+POST http://localhost:5100/games
+Content-Type: application/json
+
+{
+    "name": "Sid Meier's Civilization VII",
+    "genreId": "a1b2c3d4-0001-4000-8000-000000000004",
+    "price": 69.99,
+    "releaseDate": "2025-02-11",
+    "description": "A perfectly balanced game with no exploits"
+}
+
+###
+PUT http://localhost:5100/games/a1b2c3d4-0002-4000-8000-000000000002
+Content-Type: application/json
+
+{
+    "name": "Streets of Rage 4: REIGNITED",
+    "genreId": "a1b2c3d4-0001-4000-8000-000000000003",
+    "price": 9.99,
+    "releaseDate": "2024-10-31",
+    "description": "A fan remake with rebalanced gameplay and new features"
+}
+
+###
+DELETE http://localhost:5100/games/a1b2c3d4-0002-4000-8000-000000000003
+
+###
+GET http://localhost:5100/genres
