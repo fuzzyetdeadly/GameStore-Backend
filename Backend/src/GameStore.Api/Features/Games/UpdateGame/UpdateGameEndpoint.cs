@@ -27,6 +27,7 @@ public static class UpdateGameEndpoint
             // For production ready code, should use a DB with concurrency control (for later)
             existingGame.Name = gameDto.Name;
             existingGame.Genre = genre;
+            existingGame.GenreId = genre.Id;
             existingGame.Price = gameDto.Price;
             existingGame.ReleaseDate = gameDto.ReleaseDate;
             existingGame.Description = gameDto.Description;

@@ -40,6 +40,7 @@ public class GameStoreData
                 Id = new Guid("a1b2c3d4-0002-4000-8000-000000000001"),
                 Name = "God of War",
                 Genre = _genres[0],
+                GenreId = _genres[0].Id,
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2018, 4, 20),
                 Description = "Kratos and his son travel the Norse realms."
@@ -49,6 +50,7 @@ public class GameStoreData
                 Id = new Guid("a1b2c3d4-0002-4000-8000-000000000002"),
                 Name = "Streets of Rage 4",
                 Genre = _genres[1],
+                GenreId = _genres[1].Id,
                 Price = 19.99m,
                 ReleaseDate = new DateOnly(2020, 4, 30),
                 Description = "A classic side-scrolling brawler returns."
@@ -58,6 +60,7 @@ public class GameStoreData
                 Id = new Guid("a1b2c3d4-0002-4000-8000-000000000003"),
                 Name = "Final Fantasy VII Rebirth",
                 Genre = _genres[2],
+                GenreId = _genres[2].Id,
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2024, 2, 29),
                 Description = "Cloud and his allies explore the wider world."

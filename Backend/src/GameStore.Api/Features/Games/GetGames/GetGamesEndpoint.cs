@@ -11,7 +11,7 @@ public static class GetGamesEndpoint
             .Select(game => new GameSummaryDto(
                 game.Id, 
                 game.Name, 
-                game.Genre.Name, 
+                game.Genre!.Name,   // Null-forgiven. Expect genre to always be assigned
                 game.Price, 
                 game.ReleaseDate))
             );
