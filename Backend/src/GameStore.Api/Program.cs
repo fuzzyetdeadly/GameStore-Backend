@@ -5,7 +5,7 @@ using GameStore.Api.Features.Genres;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddTransient<GameDataLogger>();
-builder.Services.AddScoped<GameStoreData>();
+builder.Services.AddSingleton<GameStoreData>();
 builder.Services.AddValidation();
 
 var app = builder.Build();
