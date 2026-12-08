@@ -1,4 +1,5 @@
 using GameStore.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameStore.Api.Features.Games.DeleteGame;
 
@@ -7,11 +8,12 @@ public static class DeleteGameEndpoint
     public static void MapDeleteGame(this IEndpointRouteBuilder app)
     {
         // DELETE /games/{id}
-        app.MapDelete("/{id}", (Guid id, GameStoreData data) =>
+        app.MapDelete("/{id}", (Guid id, GameStoreContext dbContext) =>
         {
-            // Expectation of delete endpoint is that it shouldn't exist after deletion
-            // Therefore, an exists check isn't necessary
-            data.RemoveGame(id);
+            // ExecuteDelete won't track changes and requires no save changes call.
+            dbContext.Games
+                .Where(game => game.Id == id)
+                .ExecuteDelete();
 
             return Results.NoContent();
         });
