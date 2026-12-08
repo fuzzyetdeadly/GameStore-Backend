@@ -4,8 +4,12 @@ using GameStore.Api.Features.Genres;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddTransient<GameDataLogger>();
-builder.Services.AddSingleton<GameStoreData>();
+// Temp hard-coded
+var connString = builder.Configuration.GetConnectionString("GameStore");
+
+// DbContext is added as scoped
+builder.Services.AddSqlite<GameStoreContext>(connString);
+
 builder.Services.AddValidation();
 
 var app = builder.Build();
@@ -13,5 +17,8 @@ var app = builder.Build();
 // Endpoints
 app.MapGames();
 app.MapGenres();
+
+// Handle database migrations/seeding
+app.InitializeDb();
 
 app.Run();

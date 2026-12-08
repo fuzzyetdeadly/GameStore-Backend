@@ -7,29 +7,24 @@ public static class UpdateGameEndpoint
     public static void MapUpdateGame(this IEndpointRouteBuilder app)
     {
         // PUT /games/{id}
-        app.MapPut("/{id}", (Guid id, UpdateGameDto gameDto, GameStoreData data) =>
+        app.MapPut("/{id}", (Guid id, UpdateGameDto gameDto, GameStoreContext dbContext) =>
         {
-            var existingGame = data.GetGame(id);
+            var existingGame = dbContext.Games.Find(id);
 
             if (existingGame is null)
             {
                 return Results.NotFound();
             }
 
-            var genre = data.GetGenre(gameDto.GenreId);
-
-            if(genre is null)
-            {
-                return Results.BadRequest($"Genre with id {gameDto.GenreId} does not exist.");
-            }
-
             // Note: this isn't concurrency safe.
             // For production ready code, should use a DB with concurrency control (for later)
             existingGame.Name = gameDto.Name;
-            existingGame.Genre = genre;
+            existingGame.GenreId = gameDto.GenreId;
             existingGame.Price = gameDto.Price;
             existingGame.ReleaseDate = gameDto.ReleaseDate;
             existingGame.Description = gameDto.Description;
+
+            dbContext.SaveChanges();
 
             return Results.NoContent();
         });

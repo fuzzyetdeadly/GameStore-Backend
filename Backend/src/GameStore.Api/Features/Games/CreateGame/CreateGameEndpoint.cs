@@ -9,35 +9,27 @@ public static class CreateGameEndpoint
     public static void MapCreateGame(this IEndpointRouteBuilder app)
     {
         // POST /games
-        app.MapPost("/", (CreateGameDto gameDto, GameStoreData data, GameDataLogger logger) =>
+        app.MapPost("/", (CreateGameDto gameDto, GameStoreContext dbContext) =>
         {
-            // Check for existing genre
-            var genre = data.GetGenre(gameDto.GenreId);
-
-            if(genre is null)
-            {
-                return Results.BadRequest($"Genre with id {gameDto.GenreId} does not exist.");
-            }
-
+            // Can directly set GenreId from Dto
+            // EF Core will know how to get the related obj as needed
             var game = new Game
             {
                 Name = gameDto.Name,
-                Genre = genre,
+                GenreId = gameDto.GenreId,
                 Price = gameDto.Price,
                 ReleaseDate = gameDto.ReleaseDate,
                 Description = gameDto.Description
             };
 
-            data.AddGame(game);
-
-            // Log all games
-            logger.PrintGames();
+            dbContext.Games.Add(game);
+            dbContext.SaveChanges();
 
             return Results.CreatedAtRoute(EndpointNames.GetGame, new { id = game.Id }, 
                 new GameDetailsDto(
                     game.Id, 
                     game.Name, 
-                    game.Genre.Id, 
+                    game.GenreId, 
                     game.Price, 
                     game.ReleaseDate, 
                     game.Description)

@@ -8,15 +8,15 @@ public static class GetGameEndpoint
     public static void MapGetGame(this IEndpointRouteBuilder app)
     {
         // GET /games/{id}
-        app.MapGet("/{id}", (Guid id, GameStoreData data) =>
+        app.MapGet("/{id}", (Guid id, GameStoreContext dbContext) =>
         {
-            var game = data.GetGame(id);
-            
+            var game = dbContext.Games.Find(id);
+
             return game is null ? Results.NotFound() : Results.Ok(
                     new GameDetailsDto(
                         game.Id, 
                         game.Name, 
-                        game.Genre.Id, 
+                        game.GenreId, 
                         game.Price, 
                         game.ReleaseDate, 
                         game.Description)
