@@ -21,4 +21,10 @@ var app = builder.Build();
 app.MapGames();
 app.MapGenres();
 
+// Auto-migrate Db on startup
+// Note: not recommended for prod, where multiple app instances may be started
+// Better to have dedicated app to handle migrations, then have apps assume 
+// Db is up to date.
+app.MigrateDb();
+
 app.Run();
