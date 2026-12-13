@@ -9,7 +9,7 @@ public static class CreateGameEndpoint
     public static void MapCreateGame(this IEndpointRouteBuilder app)
     {
         // POST /games
-        app.MapPost("/", (CreateGameDto gameDto, GameStoreContext dbContext) =>
+        app.MapPost("/", async (CreateGameDto gameDto, GameStoreContext dbContext) =>
         {
             // Can directly set GenreId from Dto
             // EF Core will know how to get the related obj as needed
@@ -23,7 +23,8 @@ public static class CreateGameEndpoint
             };
 
             dbContext.Games.Add(game);
-            dbContext.SaveChanges();
+
+            await dbContext.SaveChangesAsync();
 
             return Results.CreatedAtRoute(EndpointNames.GetGame, new { id = game.Id }, 
                 new GameDetailsDto(

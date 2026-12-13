@@ -9,15 +9,17 @@ public static class GetGamesEndpoint
     {
         // GET /games
         // Include composite Genre relation
-        app.MapGet("/", (GameStoreContext dbContext) => dbContext.Games
-            .Include(game => game.Genre)
-            .Select(game => new GameSummaryDto(
-                game.Id, 
-                game.Name, 
-                game.Genre!.Name,   // Null-forgiven. Expect genre to always be assigned
-                game.Price, 
-                game.ReleaseDate))
-            .AsNoTracking()
+        app.MapGet("/", async (GameStoreContext dbContext) => 
+            await dbContext.Games
+                .Include(game => game.Genre)
+                .Select(game => new GameSummaryDto(
+                    game.Id, 
+                    game.Name, 
+                    game.Genre!.Name,   // Null-forgiven. Expect genre to always be assigned
+                    game.Price, 
+                    game.ReleaseDate))
+                .AsNoTracking()
+                .ToListAsync()
         );
     }
 }
