@@ -5,25 +5,25 @@ namespace GameStore.Api.Data;
 
 public static class DatabaseExtensions
 {
-    public static void InitializeDb(this WebApplication app)
+    public static async Task InitializeDbAsync(this WebApplication app)
     {
         // Auto-migrate Db on startup
         // Note: not recommended for prod, where multiple app instances may be started
         // Better to have dedicated app to handle migrations, then have apps assume 
         // Db is up to date.
-        app.MigrateDb();
-        app.SeedDb();
+        await app.MigrateDbAsync();
+        await app.SeedDbAsync();
     }
 
-    private static void MigrateDb(this WebApplication app)
+    private static async Task MigrateDbAsync(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
         GameStoreContext context = scope.ServiceProvider.GetRequiredService<GameStoreContext>();
 
-        context.Database.Migrate();
+        await context.Database.MigrateAsync();
     }
 
-    private static void SeedDb(this WebApplication app)
+    private static async Task SeedDbAsync(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
         GameStoreContext context = scope.ServiceProvider.GetRequiredService<GameStoreContext>();
@@ -37,7 +37,7 @@ public static class DatabaseExtensions
                 new Genre{ Name = "Turn-based strategy" }
             );
 
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
     }
 }

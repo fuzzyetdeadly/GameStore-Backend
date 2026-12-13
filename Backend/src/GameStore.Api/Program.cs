@@ -19,6 +19,6 @@ app.MapGames();
 app.MapGenres();
 
 // Handle database migrations/seeding
-app.InitializeDb();
+await app.InitializeDbAsync();
 
 app.Run();
