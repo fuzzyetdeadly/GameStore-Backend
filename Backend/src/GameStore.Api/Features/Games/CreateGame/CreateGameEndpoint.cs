@@ -12,7 +12,7 @@ public static class CreateGameEndpoint
         app.MapPost("/", async (
             CreateGameDto gameDto, 
             GameStoreContext dbContext, 
-            ILoggerFactory loggerFactory) =>
+            ILogger<Program> logger) =>
         {
             // Can directly set GenreId from Dto
             // EF Core will know how to get the related obj as needed
@@ -28,9 +28,7 @@ public static class CreateGameEndpoint
             dbContext.Games.Add(game);
 
             await dbContext.SaveChangesAsync();
-
-            var logger = loggerFactory.CreateLogger("Games");
-
+            
             logger.LogInformation(
                 "Created game {GameName} with price {GamePrice}", 
                 game.Name, game.Price);
