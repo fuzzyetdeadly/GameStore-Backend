@@ -2,6 +2,7 @@ using GameStore.Api.Data;
 using GameStore.Api.Features.Games;
 using GameStore.Api.Features.Genres;
 using GameStore.Api.Shared.Timing;
+using Microsoft.AspNetCore.HttpLogging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,14 +14,21 @@ builder.Services.AddSqlite<GameStoreContext>(connString);
 
 builder.Services.AddValidation();
 
+builder.Services.AddHttpLogging(options =>
+{
+    options.LoggingFields = HttpLoggingFields.RequestMethod | HttpLoggingFields.RequestPath | 
+        HttpLoggingFields.ResponseStatusCode | HttpLoggingFields.Duration;
+    options.CombineLogs = true;
+});
+
 var app = builder.Build();
 
 // Endpoints
 app.MapGames();
 app.MapGenres();
 
-// Middleware (order don't matter for this one)
-app.UseMiddleware<RequestTimingMiddleware>();
+// Middleware (order usually matters)
+app.UseHttpLogging();
 
 // Handle database migrations/seeding
 await app.InitializeDbAsync();

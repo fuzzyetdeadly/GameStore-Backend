@@ -2,6 +2,8 @@ using System.Diagnostics;
 
 namespace GameStore.Api.Shared.Timing;
 
+// This class is no longer being used, but is kept as an 
+// example of what custom middleware should look like
 public class RequestTimingMiddleware(RequestDelegate next, ILogger<RequestTimingMiddleware> logger)
 {
     public async Task InvokeAsync(HttpContext context)
