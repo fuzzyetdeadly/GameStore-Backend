@@ -15,7 +15,7 @@ public static class GetGameEndpoint
             GameStoreContext dbContext,
             ILogger<Program> logger) =>
         {
-            Game? game = await FindGameAsync(id, dbContext);
+            Game? game = await dbContext.Games.FindAsync(id);
 
             return game is null ? Results.NotFound() : Results.Ok(
                 new GameDetailsDto(
@@ -27,12 +27,5 @@ public static class GetGameEndpoint
                     game.Description)
                 );
         }).WithName(EndpointNames.GetGame);
-    }
-
-    private static async Task<Game?> FindGameAsync(Guid id, GameStoreContext dbContext)
-    {
-        throw new SqliteException("Database is unreachable", 14);
-
-        return await dbContext.Games.FindAsync(id);
     }
 }
