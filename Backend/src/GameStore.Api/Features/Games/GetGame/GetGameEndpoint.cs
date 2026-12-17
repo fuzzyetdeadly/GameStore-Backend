@@ -12,8 +12,7 @@ public static class GetGameEndpoint
         // GET /games/{id}
         app.MapGet("/{id}", async (
             Guid id, 
-            GameStoreContext dbContext,
-            ILogger<Program> logger) =>
+            GameStoreContext dbContext) =>
         {
             Game? game = await dbContext.Games.FindAsync(id);
 
