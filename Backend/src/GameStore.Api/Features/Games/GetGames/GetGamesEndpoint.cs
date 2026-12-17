@@ -9,8 +9,23 @@ public static class GetGamesEndpoint
     {
         // GET /games
         // Include composite Genre relation
-        app.MapGet("/", async (GameStoreContext dbContext) => 
-            await dbContext.Games
+        app.MapGet("/", async (
+            GameStoreContext dbContext,
+            [AsParameters] GetGamesDto request) =>
+        {
+            var skipCount = (request.PageNumber - 1) * request.PageSize;
+
+            // Filter games by name (if any)
+            var filteredGames = dbContext.Games
+                .Where(game => 
+                    string.IsNullOrEmpty(request.Name) || 
+                    game.Name.Contains(request.Name));
+
+            // Query results from filtered games
+            var gamesOnPage = await filteredGames
+                .OrderBy(game => game.Name)
+                .Skip(skipCount)
+                .Take(request.PageSize)
                 .Include(game => game.Genre)
                 .Select(game => new GameSummaryDto(
                     game.Id, 
@@ -19,7 +34,15 @@ public static class GetGamesEndpoint
                     game.Price, 
                     game.ReleaseDate))
                 .AsNoTracking()
-                .ToListAsync()
-        );
+                .ToListAsync();
+
+            var totalGames = await filteredGames.CountAsync();
+
+            // Page may be fractional, so double cast is needed
+            // Cast back to integer after Math op, as int is required by Dto
+            var totalPages = (int)Math.Ceiling(totalGames / (double)request.PageSize);
+
+            return new GamesPageDto(totalPages, gamesOnPage);    
+        });
     }
 }

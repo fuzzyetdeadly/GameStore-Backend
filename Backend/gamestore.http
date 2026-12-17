@@ -1,4 +1,11 @@
+###
 GET http://localhost:5100/games
+
+###
+GET http://localhost:5100/games?pageSize=3&pageNumber=0
+
+###
+GET http://localhost:5100/games?pageSize=5&name=It
 
 ###
 GET http://localhost:5100/games/f0b159ee-58e5-466d-a962-aea7db4d12aa
