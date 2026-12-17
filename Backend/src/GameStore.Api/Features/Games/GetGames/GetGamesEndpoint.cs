@@ -16,10 +16,12 @@ public static class GetGamesEndpoint
             var skipCount = (request.PageNumber - 1) * request.PageSize;
 
             // Filter games by name (if any)
+            // EF.Functions is a way to access functions supported by the db provider
+            // Depending on the provider, different functions may be available
             var filteredGames = dbContext.Games
                 .Where(game => 
                     string.IsNullOrEmpty(request.Name) || 
-                    game.Name.Contains(request.Name));
+                    EF.Functions.Like(game.Name, $"%{request.Name}%"));
 
             // Query results from filtered games
             var gamesOnPage = await filteredGames
