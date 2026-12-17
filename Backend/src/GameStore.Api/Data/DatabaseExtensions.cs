@@ -13,6 +13,8 @@ public static class DatabaseExtensions
         // Db is up to date.
         await app.MigrateDbAsync();
         await app.SeedDbAsync();
+
+        app.Logger.LogInformation(18, "Initialize Db successful!");
     }
 
     private static async Task MigrateDbAsync(this WebApplication app)
