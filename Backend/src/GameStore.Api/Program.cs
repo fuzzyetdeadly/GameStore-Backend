@@ -24,6 +24,8 @@ builder.Services.AddHttpLogging(options =>
     options.CombineLogs = true;
 });
 
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
 // Endpoints
@@ -33,7 +35,12 @@ app.MapGenres();
 // Middleware (order usually matters)
 app.UseHttpLogging();
 
-if(!app.Environment.IsDevelopment())
+if(app.Environment.IsDevelopment())
+{
+    // Only map for development. Shouldn't expose API to prod
+    app.MapOpenApi();
+}
+else
 {
     // Handles exceptions and adds problem details for it
     app.UseExceptionHandler();
