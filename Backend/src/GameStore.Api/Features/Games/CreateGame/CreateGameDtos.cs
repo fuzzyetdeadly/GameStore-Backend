@@ -8,7 +8,10 @@ public record CreateGameDto(
     [Range(1, 100)]decimal Price, 
     DateOnly ReleaseDate, 
     [Required][StringLength(500)]string Description
-);
+)
+{
+    public IFormFile? ImageFile;
+}
 
 // Duplicate as a compromise so this feature isn't coupled with GetGame
 public record GameDetailsDto(
@@ -17,5 +20,6 @@ public record GameDetailsDto(
     Guid GenreId, 
     decimal Price, 
     DateOnly ReleaseDate, 
-    string Description
+    string Description,
+    string ImageUri
 );

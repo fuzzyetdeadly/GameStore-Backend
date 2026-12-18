@@ -49,8 +49,8 @@ public class FileUpload(
         }
 
         // Build a safe file path (prevent file name conflicts with multiple same name files)
-        var fileName = $"{Guid.NewGuid()}{fileExtension}";
-        var fullPath = Path.Combine(uploadFolder, fileName);
+        var safeFileName = $"{Guid.NewGuid()}{fileExtension}";
+        var fullPath = Path.Combine(uploadFolder, safeFileName);
 
         using var stream = new FileStream(fullPath, FileMode.Create);
 
@@ -58,7 +58,7 @@ public class FileUpload(
 
         // Derive fileUrl based on HttpContext scheme and host, folder, and file name
         var httpContext = httpContextAccessor.HttpContext;
-        var fileUrl = $"{httpContext?.Request.Scheme}://{httpContext?.Request.Host}/{folder}/{fileName}";
+        var fileUrl = $"{httpContext?.Request.Scheme}://{httpContext?.Request.Host}/{folder}/{safeFileName}";
         
         // Update result and return
         result.IsSuccess = true;
