@@ -2,6 +2,7 @@ using GameStore.Api.Data;
 using GameStore.Api.Features.Games;
 using GameStore.Api.Features.Genres;
 using GameStore.Api.Shared.ErrorHandling;
+using GameStore.Api.Shared.FileUpload;
 using Microsoft.AspNetCore.HttpLogging;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connString = builder.Configuration.GetConnectionString("GameStore");
 
 builder.Services.AddProblemDetails()
-    .AddExceptionHandler<GlobalExceptionHandler>();
+                .AddExceptionHandler<GlobalExceptionHandler>();
 
 // DbContext is added as scoped
 builder.Services.AddSqlite<GameStoreContext>(connString);
@@ -25,6 +26,10 @@ builder.Services.AddHttpLogging(options =>
 });
 
 builder.Services.AddOpenApi();
+
+// Register file uploadi services
+builder.Services.AddHttpContextAccessor()
+                .AddSingleton<FileUpload>();
 
 var app = builder.Build();
 
