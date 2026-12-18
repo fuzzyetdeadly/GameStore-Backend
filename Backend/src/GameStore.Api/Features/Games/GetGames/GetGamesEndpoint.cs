@@ -34,7 +34,8 @@ public static class GetGamesEndpoint
                     game.Name, 
                     game.Genre!.Name,   // Null-forgiven. Expect genre to always be assigned
                     game.Price, 
-                    game.ReleaseDate))
+                    game.ReleaseDate,
+                    game.ImageUri))
                 .AsNoTracking()
                 .ToListAsync();
 
