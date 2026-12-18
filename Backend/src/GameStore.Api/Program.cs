@@ -29,7 +29,7 @@ builder.Services.AddOpenApi();
 
 // Register file uploadi services
 builder.Services.AddHttpContextAccessor()
-                .AddSingleton<FileUpload>();
+                .AddSingleton<FileUploader>();
 
 var app = builder.Build();
 

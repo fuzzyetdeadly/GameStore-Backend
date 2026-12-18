@@ -1,19 +1,44 @@
 using GameStore.Api.Data;
 using GameStore.Api.Features.Games.Constants;
 using GameStore.Api.Models;
+using GameStore.Api.Shared.FileUpload;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GameStore.Api.Features.Games.CreateGame;
 
 public static class CreateGameEndpoint
 {
+    private const string DefaultImageUri = "https://placeehold.co/100";
+
     public static void MapCreateGame(this IEndpointRouteBuilder app)
     {
         // POST /games
         app.MapPost("/", async (
-            CreateGameDto gameDto, 
+            [FromForm] CreateGameDto gameDto, 
             GameStoreContext dbContext, 
-            ILogger<Program> logger) =>
+            ILogger<Program> logger,
+            FileUploader fileUploader) =>
         {
+            // Begin with default imageUri
+            var imageUri = DefaultImageUri;
+
+            // Attempt to handle file if any was provided (it's optional)
+            if(gameDto.ImageFile is not null)
+            {
+                var result = await fileUploader.UploadFileAsync(
+                    gameDto.ImageFile, 
+                    StorageNames.GameImagesFolder);
+
+                // If failed, return bad request with anonymous message object
+                // Else, update imageUri
+                if(!result.IsSuccess)
+                {
+                    return Results.BadRequest(new {message = result.ErrorMessage});
+                }
+
+                imageUri = result.FileUrl;
+            }
+
             // Can directly set GenreId from Dto
             // EF Core will know how to get the related obj as needed
             var game = new Game
@@ -22,7 +47,8 @@ public static class CreateGameEndpoint
                 GenreId = gameDto.GenreId,
                 Price = gameDto.Price,
                 ReleaseDate = gameDto.ReleaseDate,
-                Description = gameDto.Description
+                Description = gameDto.Description,
+                ImageUri = imageUri!
             };
 
             dbContext.Games.Add(game);
@@ -40,7 +66,8 @@ public static class CreateGameEndpoint
                     game.GenreId, 
                     game.Price, 
                     game.ReleaseDate, 
-                    game.Description)
+                    game.Description,
+                    game.ImageUri)
                 );
         });
     }

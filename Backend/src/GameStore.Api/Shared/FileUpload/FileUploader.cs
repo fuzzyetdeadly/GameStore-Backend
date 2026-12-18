@@ -1,6 +1,6 @@
 namespace GameStore.Api.Shared.FileUpload;
 
-public class FileUpload(
+public class FileUploader(
     IWebHostEnvironment environment,
     IHttpContextAccessor httpContextAccessor
 )
