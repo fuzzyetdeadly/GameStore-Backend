@@ -69,6 +69,9 @@ public static class CreateGameEndpoint
                     game.Description,
                     game.ImageUri)
                 );
-        });
+        })
+        // We will use an auth header with JWT tokens, not cookies
+        // Therfore, AF is not a concern for this project
+        .DisableAntiforgery();
     }
 }
