@@ -4,6 +4,8 @@ namespace GameStore.Api.Data;
 
 public class GameStoreData
 {
+    private const string DefaultImageUri = "https://placeehold.co/100";
+
     // Use hard-coded GUIDs to stabilize *.http tests
     private readonly List<Genre> _genres =
     [
@@ -43,7 +45,8 @@ public class GameStoreData
                 GenreId = _genres[0].Id,
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2018, 4, 20),
-                Description = "Kratos and his son travel the Norse realms."
+                Description = "Kratos and his son travel the Norse realms.",
+                ImageUri = DefaultImageUri
             },
             new Game
             {
@@ -53,7 +56,8 @@ public class GameStoreData
                 GenreId = _genres[1].Id,
                 Price = 19.99m,
                 ReleaseDate = new DateOnly(2020, 4, 30),
-                Description = "A classic side-scrolling brawler returns."
+                Description = "A classic side-scrolling brawler returns.",
+                ImageUri = DefaultImageUri
             },
             new Game
             {
@@ -63,7 +67,8 @@ public class GameStoreData
                 GenreId = _genres[2].Id,
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2024, 2, 29),
-                Description = "Cloud and his allies explore the wider world."
+                Description = "Cloud and his allies explore the wider world.",
+                ImageUri = DefaultImageUri
             }
         ];
     }
