@@ -8,7 +8,7 @@ namespace GameStore.Api.Features.Games.CreateGame;
 
 public static class CreateGameEndpoint
 {
-    private const string DefaultImageUri = "https://placeehold.co/100";
+    private const string DefaultImageUri = "https://placehold.co/100";
 
     public static void MapCreateGame(this IEndpointRouteBuilder app)
     {
