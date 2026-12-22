@@ -9,5 +9,5 @@ public record UpdateGameDto(
     DateOnly ReleaseDate, 
     [Required][StringLength(500)]string Description)
 {
-    public IFormFile? ImageFile;
+    public IFormFile? ImageFile { get; set; }
 }

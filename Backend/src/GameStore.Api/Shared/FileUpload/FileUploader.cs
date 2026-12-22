@@ -41,7 +41,7 @@ public class FileUploader(
         }
 
         // Determine the upload folder based relative to www root subfolder
-        var uploadFolder = Path.Combine(environment.ContentRootPath, folder);
+        var uploadFolder = Path.Combine(environment.WebRootPath, folder);
 
         if(!Directory.Exists(uploadFolder))
         {

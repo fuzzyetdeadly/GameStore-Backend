@@ -10,7 +10,7 @@ public record CreateGameDto(
     [Required][StringLength(500)]string Description
 )
 {
-    public IFormFile? ImageFile;
+    public IFormFile? ImageFile { get; set; }
 }
 
 // Duplicate as a compromise so this feature isn't coupled with GetGame
