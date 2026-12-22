@@ -33,6 +33,9 @@ builder.Services.AddHttpContextAccessor()
 
 var app = builder.Build();
 
+// Serve static files from 'wwwroot'
+app.UseStaticFiles();
+
 // Endpoints
 app.MapGames();
 app.MapGenres();
