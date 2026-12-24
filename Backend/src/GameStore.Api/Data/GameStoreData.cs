@@ -46,7 +46,8 @@ public class GameStoreData
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2018, 4, 20),
                 Description = "Kratos and his son travel the Norse realms.",
-                ImageUri = DefaultImageUri
+                ImageUri = DefaultImageUri,
+                LastUpdatedBy = "admin"
             },
             new Game
             {
@@ -57,7 +58,8 @@ public class GameStoreData
                 Price = 19.99m,
                 ReleaseDate = new DateOnly(2020, 4, 30),
                 Description = "A classic side-scrolling brawler returns.",
-                ImageUri = DefaultImageUri
+                ImageUri = DefaultImageUri,
+                LastUpdatedBy = "admin"
             },
             new Game
             {
@@ -68,7 +70,8 @@ public class GameStoreData
                 Price = 59.99m,
                 ReleaseDate = new DateOnly(2024, 2, 29),
                 Description = "Cloud and his allies explore the wider world.",
-                ImageUri = DefaultImageUri
+                ImageUri = DefaultImageUri,
+                LastUpdatedBy = "admin"
             }
         ];
     }
