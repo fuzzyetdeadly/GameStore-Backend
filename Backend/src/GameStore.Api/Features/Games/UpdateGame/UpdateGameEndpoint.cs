@@ -1,3 +1,5 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using GameStore.Api.Data;
 using GameStore.Api.Features.Games.Constants;
 using GameStore.Api.Shared.FileUpload;
@@ -14,8 +16,18 @@ public static class UpdateGameEndpoint
             Guid id, 
             [FromForm] UpdateGameDto gameDto, 
             GameStoreContext dbContext,
-            FileUploader fileUploader) =>
+            FileUploader fileUploader,
+            ClaimsPrincipal user) =>
         {
+            // Attempt to determine userId
+            // No auth check here as diff approach to be used later in course
+            var currentUserId = user?.FindFirstValue(JwtRegisteredClaimNames.Sub);
+
+            if(string.IsNullOrEmpty(currentUserId))
+            {
+                return Results.Unauthorized();
+            }
+
             var existingGame = await dbContext.Games.FindAsync(id);
 
             if (existingGame is null)
@@ -47,6 +59,7 @@ public static class UpdateGameEndpoint
             existingGame.Price = gameDto.Price;
             existingGame.ReleaseDate = gameDto.ReleaseDate;
             existingGame.Description = gameDto.Description;
+            existingGame.LastUpdatedBy = currentUserId;
 
             await dbContext.SaveChangesAsync();
 
