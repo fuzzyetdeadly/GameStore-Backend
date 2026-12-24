@@ -31,6 +31,10 @@ builder.Services.AddOpenApi();
 builder.Services.AddHttpContextAccessor()
                 .AddSingleton<FileUploader>();
 
+// Authentication
+builder.Services.AddAuthentication()
+                .AddJwtBearer();
+
 var app = builder.Build();
 
 // Serve static files from 'wwwroot'

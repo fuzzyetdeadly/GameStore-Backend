@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using GameStore.Api.Data;
 using GameStore.Api.Features.Games.Constants;
 using GameStore.Api.Models;
@@ -17,8 +18,15 @@ public static class CreateGameEndpoint
             [FromForm] CreateGameDto gameDto, 
             GameStoreContext dbContext, 
             ILogger<Program> logger,
-            FileUploader fileUploader) =>
+            FileUploader fileUploader,
+            ClaimsPrincipal user) =>
         {
+            // Check if user authenticated
+            if(user?.Identity?.IsAuthenticated == false)
+            {
+                return Results.Unauthorized();
+            }
+
             // Begin with default imageUri
             var imageUri = DefaultImageUri;
 
