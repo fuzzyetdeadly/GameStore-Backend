@@ -33,7 +33,10 @@ builder.Services.AddHttpContextAccessor()
 
 // Authentication
 builder.Services.AddAuthentication()
-                .AddJwtBearer();
+                .AddJwtBearer(options =>
+                {
+                    options.MapInboundClaims = false;
+                });
 
 var app = builder.Build();
 
