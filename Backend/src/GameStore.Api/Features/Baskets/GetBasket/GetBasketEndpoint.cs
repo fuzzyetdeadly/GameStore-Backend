@@ -21,6 +21,8 @@ public static class GetBasketEndpoint
             }
 
             // Get basket including composite relations to item and games
+            // Expected coursework to use `AsNoTracking`, but it didn't 
+            // Unsure if there is a reason so left as it is.
             var basket = await dbContext.CustomerBaskets
                 .Include(basket => basket.Items)
                 .ThenInclude(item => item.Game)
