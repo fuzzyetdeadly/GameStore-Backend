@@ -1,4 +1,5 @@
 using GameStore.Api.Data;
+using GameStore.Api.Features.Baskets;
 using GameStore.Api.Features.Games;
 using GameStore.Api.Features.Genres;
 using GameStore.Api.Shared.ErrorHandling;
@@ -46,6 +47,7 @@ app.UseStaticFiles();
 // Endpoints
 app.MapGames();
 app.MapGenres();
+app.MapBaskets();
 
 // Middleware (order usually matters)
 app.UseHttpLogging();
