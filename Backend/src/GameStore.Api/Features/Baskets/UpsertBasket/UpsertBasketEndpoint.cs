@@ -12,7 +12,7 @@ public static class UpsertBasketEndpoint
         // PUT /{user-guid}
         // Expect id to be id of user logged in to system
         // Will replace existing contents of basket
-        app.MapPut("/userId", 
+        app.MapPut("/{userId}", 
         async (
             Guid userId,
             UpsertBasketDto upsertBasketDto,
@@ -20,9 +20,10 @@ public static class UpsertBasketEndpoint
         ) =>
         {
             // Check if basket exists
-            var basket = dbContext.CustomerBaskets
+            // Do it async to avoid blocking the current thread
+            var basket = await dbContext.CustomerBaskets
                 .Include(basket => basket.Items)
-                .FirstOrDefault(basket => basket.Id == userId);
+                .FirstOrDefaultAsync(basket => basket.Id == userId);
 
             // If basket doesn't exist, create it
             if (basket is null)
@@ -31,6 +32,8 @@ public static class UpsertBasketEndpoint
                 {
                     Id = userId
                 };
+
+                dbContext.CustomerBaskets.Add(basket);
             }
 
             // Then populate the basket
