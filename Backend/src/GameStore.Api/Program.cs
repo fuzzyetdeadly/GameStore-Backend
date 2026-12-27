@@ -39,6 +39,9 @@ builder.Services.AddAuthentication()
                     options.MapInboundClaims = false;
                 });
 
+// Authorization
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 // Serve static files from 'wwwroot'
