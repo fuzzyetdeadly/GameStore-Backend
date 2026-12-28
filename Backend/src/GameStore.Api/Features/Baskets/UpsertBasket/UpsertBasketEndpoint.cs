@@ -48,7 +48,6 @@ public static class UpsertBasketEndpoint
 
             // Return 204 no content success
             return Results.NoContent();
-        })
-        .RequireAuthorization(Policies.UserAccess);
+        });
     }
 }

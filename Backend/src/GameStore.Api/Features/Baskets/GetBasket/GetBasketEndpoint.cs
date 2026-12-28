@@ -47,7 +47,6 @@ public static class GetBasketEndpoint
 
             // Return success
             return Results.Ok(dto);
-        })
-        .RequireAuthorization(Policies.UserAccess);
+        });
     }
 }

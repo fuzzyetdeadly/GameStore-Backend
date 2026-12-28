@@ -8,7 +8,7 @@ public static class AuthorizationExtensions
     )
     {
         builder.Services.AddAuthorizationBuilder()
-                .AddPolicy(Policies.UserAccess, authBuilder =>
+                .AddFallbackPolicy(Policies.UserAccess, authBuilder =>
                 {
                     authBuilder.RequireClaim("scope", ApiAccessScope);
                 })
