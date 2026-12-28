@@ -46,7 +46,8 @@ public static class GetBasketEndpoint
 
             // Return success
             return Results.Ok(dto);
-        });
+        })
+        .RequireAuthorization(builder => builder.RequireClaim("scope", "basket.read"));
     }
 
 }
