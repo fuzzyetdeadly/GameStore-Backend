@@ -93,6 +93,6 @@ public static class CreateGameEndpoint
         // We will use an auth header with JWT tokens, not cookies
         // Therfore, AF is not a concern for this project
         .DisableAntiforgery()
-        .RequireAuthorization(builder => builder.RequireRole(Roles.Admin));
+        .RequireAuthorization(Policies.AdminAccess);
     }
 }

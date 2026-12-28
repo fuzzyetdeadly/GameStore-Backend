@@ -1,5 +1,6 @@
 using GameStore.Api.Data;
 using GameStore.Api.Models;
+using GameStore.Api.Shared.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameStore.Api.Features.Baskets.UpsertBasket;
@@ -47,6 +48,7 @@ public static class UpsertBasketEndpoint
 
             // Return 204 no content success
             return Results.NoContent();
-        });
+        })
+        .RequireAuthorization(Policies.UserAccess);
     }
 }
