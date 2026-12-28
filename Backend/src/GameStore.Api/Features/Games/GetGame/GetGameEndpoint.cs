@@ -26,6 +26,8 @@ public static class GetGameEndpoint
                     game.ImageUri,
                     game.LastUpdatedBy)
                 );
-        }).WithName(EndpointNames.GetGame);
+        })
+        .WithName(EndpointNames.GetGame)
+        .AllowAnonymous();
     }
 }

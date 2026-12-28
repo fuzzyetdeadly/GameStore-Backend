@@ -50,6 +50,10 @@ var app = builder.Build();
 // Serve static files from 'wwwroot'
 app.UseStaticFiles();
 
+// Explicitly declare authz middleware
+// Otherwise, it is added by the authorization service, blocking static files
+app.UseAuthorization();
+
 // Endpoints
 app.MapGames();
 app.MapGenres();
